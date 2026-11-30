@@ -6,10 +6,12 @@ import User from "../models/User.js";
 const TOKEN_EXPIRY = "7d";
 const SALT_ROUNDS = 10;
 
+const isProd = process.env.NODE_ENV === "production";
+
 const cookieOptions: CookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 

@@ -88,6 +88,28 @@ npm run dev
 
 The frontend runs at `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:5000`.
 
+## Deployment
+
+### Backend (Render / Railway / VPS)
+- **Root Directory:** `backend`
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Environment Variables:**
+  - `PORT` (provided by platform or `5000`)
+  - `MONGO_URI` — MongoDB Atlas connection string
+  - `JWT_SECRET` — Strong secret string
+  - `CLIENT_URL` — Deployed frontend URL (e.g. `https://your-app.vercel.app`, supports comma-separated URLs)
+  - `NODE_ENV=production`
+
+### Frontend (Vercel / Netlify)
+- **Root Directory:** `client`
+- **Build Command:** `npm install && npm run build`
+- **Output Directory:** `dist`
+- **Environment Variables:**
+  - `VITE_API_URL` — Deployed backend URL (e.g. `https://your-backend.onrender.com`)
+
+> `client/vercel.json` is included so page refreshes on `/dashboard` route back to `index.html`.
+
 ## API Overview
 
 | Method | Endpoint | Auth | Description |
