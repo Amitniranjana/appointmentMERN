@@ -11,9 +11,16 @@ import appointmentRoutes from "./routes/appointmentRoutes.js";
 const app: Application = express();
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = process.env.CLIENT_URL
+const envOrigins = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(",").map((url) => url.trim().replace(/\/+$/, ""))
-  : ["http://localhost:5173", "http://localhost:3000"];
+  : [];
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://client-peach-tau-17.vercel.app",
+  ...envOrigins,
+];
 
 app.use(
   cors({
